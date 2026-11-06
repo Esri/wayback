@@ -100,6 +100,12 @@ export const ListViewCard: FC<Props> = ({
                 }
                 onMouseOut?.();
             }}
+            onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                    // dismiss the preview but keep focus where it is (WCAG 1.4.13)
+                    onMouseOut?.();
+                }
+            }}
             // this "data-testid" and "data-release-num" attributes will be used by the script
             // that monitors the health of this app
             data-testid={`list-card-${data.releaseNum}`}
