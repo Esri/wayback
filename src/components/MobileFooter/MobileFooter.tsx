@@ -14,6 +14,7 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 // import { GUTTER_WIDTH } from '@constants/UI';
 // import { MobileShow } from '../MobileVisibility';
 
@@ -25,6 +26,8 @@ type Props = {
 };
 
 const MobileFooter: React.FC<Props> = ({ OnClick }: Props) => {
+    const { t } = useTranslation();
+
     return (
         <div
             className="flex md:hidden fixed bottom-0 right-0 py-2 items-center bg-custom-background"
@@ -38,6 +41,17 @@ const MobileFooter: React.FC<Props> = ({ OnClick }: Props) => {
                 // padding: '.5rem 0',
             }}
             onClick={OnClick}
+            // the footer wraps block-level content, so we use role="button" on the div
+            // and handle Enter/Space ourselves instead of switching to a native <button>
+            role="button"
+            tabIndex={0}
+            aria-label={t('show_release_list')}
+            onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    OnClick();
+                }
+            }}
         >
             <div className="flex-grow">
                 <Title4ActiveItem />
@@ -53,7 +67,12 @@ const MobileFooter: React.FC<Props> = ({ OnClick }: Props) => {
                     alignItems: 'center',
                 }}
             >
-                <svg height="32" width="32" viewBox="0 0 32 32">
+                <svg
+                    height="32"
+                    width="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                >
                     <path d="M16 17H8v-1h8V8h1v8h8v1h-8v8h-1z" fill="#fff" />
                     <path fill="none" d="M0 0h32v32H0z" />
                 </svg>

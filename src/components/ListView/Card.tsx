@@ -85,6 +85,21 @@ export const ListViewCard: FC<Props> = ({
             className="py-1"
             onMouseEnter={onMouseEnter.bind(this, data.releaseNum, false)}
             onMouseLeave={onMouseOut}
+            // give keyboard users the same preview behavior as hovering.
+            // focus/blur bubble from the buttons inside the card, so ignore focus moving
+            // between elements within the same card to avoid toggling the preview off and on
+            onFocus={(e) => {
+                if (e.currentTarget.contains(e.relatedTarget as Node)) {
+                    return;
+                }
+                onMouseEnter(data.releaseNum, false);
+            }}
+            onBlur={(e) => {
+                if (e.currentTarget.contains(e.relatedTarget as Node)) {
+                    return;
+                }
+                onMouseOut?.();
+            }}
             // this "data-testid" and "data-release-num" attributes will be used by the script
             // that monitors the health of this app
             data-testid={`list-card-${data.releaseNum}`}
@@ -120,7 +135,10 @@ export const ListViewCard: FC<Props> = ({
                 <button
                     className={classnames(ButtonWrapperClassnames, {
                         flex: showControlButtons,
-                        'hidden group-hover:flex': !showControlButtons,
+                        // also reveal the buttons when any element in the card has keyboard focus,
+                        // otherwise they stay display:none and can't be reached with Tab
+                        'hidden group-hover:flex group-focus-within:flex':
+                            !showControlButtons,
                     })}
                     onClick={openItem}
                     title={t('learn_more_about_release')}
@@ -135,7 +153,10 @@ export const ListViewCard: FC<Props> = ({
                         <button
                             className={classnames(ButtonWrapperClassnames, {
                                 flex: showControlButtons,
-                                'hidden group-hover:flex': !showControlButtons,
+                                // also reveal the buttons when any element in the card has keyboard focus,
+                                // otherwise they stay display:none and can't be reached with Tab
+                                'hidden group-hover:flex group-focus-within:flex':
+                                    !showControlButtons,
                                 'cursor-default opacity-50':
                                     shouldExportButtonBeDisabled,
                             })}
@@ -166,7 +187,10 @@ export const ListViewCard: FC<Props> = ({
                         <button
                             className={classnames(ButtonWrapperClassnames, {
                                 flex: showControlButtons,
-                                'hidden group-hover:flex': !showControlButtons,
+                                // also reveal the buttons when any element in the card has keyboard focus,
+                                // otherwise they stay display:none and can't be reached with Tab
+                                'hidden group-hover:flex group-focus-within:flex':
+                                    !showControlButtons,
                                 'bg-white bg-opacity-20': isSelected,
                             })}
                             onClick={toggleSelect.bind(this, data.releaseNum)}

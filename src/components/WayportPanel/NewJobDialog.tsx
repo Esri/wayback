@@ -249,6 +249,7 @@ export const NewJobDialog: FC<NewJobDialogProps> = ({
                         // maxValue={maxZoom}
                         defaultStart={minZoom}
                         defaultEnd={maxZoom}
+                        disabled={disabled}
                         onChange={(
                             userSelectedMinZoom,
                             userSelectedMaxZoom

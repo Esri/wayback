@@ -453,5 +453,15 @@
     "COUNTRY_NAME_YE": "Yemen",
     "COUNTRY_NAME_ZM": "Zambia",
     "COUNTRY_NAME_ZW": "Zimbabwe",
-    "unknown_country": "Unknown Country"
+    "unknown_country": "Unknown Country",
+    "about_this_app": "About this app",
+    "show_release_list": "Show list of releases",
+    "hide_release_list": "Hide list of releases",
+    "download_animation_with_size": "Download animation as {{width}} x {{height}} video",
+    "min_zoom_level_slider": "Minimum zoom level",
+    "max_zoom_level_slider": "Maximum zoom level",
+    "resize_export_area_top_left": "Resize export area from top-left corner. Use arrow keys to adjust, hold Shift for larger steps.",
+    "resize_export_area_top_right": "Resize export area from top-right corner. Use arrow keys to adjust, hold Shift for larger steps.",
+    "resize_export_area_bottom_left": "Resize export area from bottom-left corner. Use arrow keys to adjust, hold Shift for larger steps.",
+    "resize_export_area_bottom_right": "Resize export area from bottom-right corner. Use arrow keys to adjust, hold Shift for larger steps."
 }

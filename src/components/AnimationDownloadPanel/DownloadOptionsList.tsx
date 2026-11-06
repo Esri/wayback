@@ -42,11 +42,13 @@ const DimensionInfo: FC<DimensionInfoProps> = ({
     onMouseEnter,
     onMouseLeave,
 }) => {
+    const { t } = useTranslation();
+
     const getDimensionIcon = () => {
         return (
             <div className="flex items-center justify-center w-[32px] h-[32px] mr-2">
                 <div
-                    className="bg-custom-light-blue-90"
+                    className="bg-custom-foreground"
                     style={{
                         width:
                             DIMENSION_ICON_SIZE *
@@ -61,17 +63,22 @@ const DimensionInfo: FC<DimensionInfoProps> = ({
     };
 
     return (
-        <div
-            className="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
+        <button
+            type="button"
+            className="flex items-center opacity-70 hover:opacity-100 focus-visible:opacity-100 cursor-pointer w-full justify-center py-[2px]"
             onClick={onClick}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
+            // show the same preview for keyboard users when the option receives focus
+            onFocus={onMouseEnter}
+            onBlur={onMouseLeave}
+            aria-label={t('download_animation_with_size', { width, height })}
         >
             {getDimensionIcon()}
             <span className=" text-xs hover:underline">
                 {width} x {height}
             </span>
-        </div>
+        </button>
     );
 };
 
@@ -139,7 +146,7 @@ export const DownloadOptionsList: FC<Props> = ({
                             <h4 className="uppercase text-sm text-custom-light-blue-50 pointer-events-none">
                                 {title}
                             </h4>
-                            <div className="pl-6">
+                            <div className="w-full">
                                 {dimensions.map((size) => {
                                     const [w, h] = size;
 

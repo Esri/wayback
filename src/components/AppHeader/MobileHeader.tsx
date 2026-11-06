@@ -14,6 +14,7 @@
  */
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { AppHeaderText } from './AppHeaderText';
 
 interface IProps {
@@ -21,14 +22,19 @@ interface IProps {
 }
 
 const TitleText: React.FC<IProps> = ({ infoButtonOnClick }) => {
+    const { t } = useTranslation();
+
     return (
         <div className="absolute top-0 left-0 right-0 box-border p-2 flex flex-row flex-nowrap justify-start items-center background-theme-blue-diagonal-pattern">
-            <div
+            <button
+                type="button"
                 className="flex justify-center items-center fill-white w-[30px] h-[30px] leading-[30px] mr-4"
                 onClick={infoButtonOnClick}
+                aria-label={t('about_this_app')}
+                title={t('about_this_app')}
             >
                 <calcite-icon icon="information" />
-            </div>
+            </button>
             <AppHeaderText />
         </div>
     );

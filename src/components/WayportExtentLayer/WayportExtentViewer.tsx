@@ -25,8 +25,46 @@ import React, { useState, useRef, FC, useEffect, useMemo } from 'react';
 import { calculateSizeOfExtent } from './useCalculateSizeOfExtent';
 import Point from '@arcgis/core/geometry/Point';
 import Extent from '@arcgis/core/geometry/Extent';
+import { useTranslation } from 'react-i18next';
 
 const MIN_SIZE = 256;
+
+/**
+ * number of pixels a corner moves per arrow key press when resizing the box with keyboard
+ */
+const KEYBOARD_RESIZE_STEP = 10;
+
+/**
+ * number of pixels a corner moves per arrow key press when Shift is held
+ */
+const KEYBOARD_RESIZE_STEP_LARGE = 50;
+
+const CORNERS: {
+    corner: Corner;
+    className: string;
+    labelKey: string;
+}[] = [
+    {
+        corner: 'top-left',
+        className: '-top-2 -left-2 cursor-nw-resize',
+        labelKey: 'resize_export_area_top_left',
+    },
+    {
+        corner: 'top-right',
+        className: '-top-2 -right-2 cursor-ne-resize',
+        labelKey: 'resize_export_area_top_right',
+    },
+    {
+        corner: 'bottom-left',
+        className: '-bottom-2 -left-2 cursor-sw-resize',
+        labelKey: 'resize_export_area_bottom_left',
+    },
+    {
+        corner: 'bottom-right',
+        className: '-bottom-2 -right-2 cursor-se-resize',
+        labelKey: 'resize_export_area_bottom_right',
+    },
+];
 
 const RESIZE_BUTTON_CLASSNAMES = `absolute w-4 h-4 border border-white bg-custom-theme-blue pointer-events-auto rounded-full`;
 
@@ -48,6 +86,8 @@ export const WayportExtentEditor: FC<Props> = ({
     extent,
     onExtentChange,
 }) => {
+    const { t } = useTranslation();
+
     const containerRef = useRef<HTMLDivElement>(null);
 
     const [isReady, setIsReady] = useState(false);
@@ -213,6 +253,63 @@ export const WayportExtentEditor: FC<Props> = ({
         setIsDragging(true);
     };
 
+    /**
+     * Resizes the box with arrow keys when a corner handle has keyboard focus.
+     * The arrow key moves the focused corner in that direction, mirroring the mouse drag behavior:
+     * e.g. ArrowRight on a right corner grows the box, while ArrowRight on a left corner shrinks it.
+     */
+    const handleKeyDown = (corner: Corner, evt: React.KeyboardEvent) => {
+        if (!containerRef.current) return;
+
+        const step = evt.shiftKey
+            ? KEYBOARD_RESIZE_STEP_LARGE
+            : KEYBOARD_RESIZE_STEP;
+
+        let deltaX = 0;
+        let deltaY = 0;
+
+        switch (evt.key) {
+            case 'ArrowRight':
+                deltaX = step;
+                break;
+            case 'ArrowLeft':
+                deltaX = -step;
+                break;
+            case 'ArrowDown':
+                deltaY = step;
+                break;
+            case 'ArrowUp':
+                deltaY = -step;
+                break;
+            default:
+                return;
+        }
+
+        evt.preventDefault();
+        // prevent the arrow keys from also panning the map
+        evt.stopPropagation();
+
+        const parentRect = containerRef.current.getBoundingClientRect();
+        const maxWidth = parentRect.width * 0.8;
+        const maxHeight = parentRect.height * 0.8;
+
+        setDimensions((prev) => {
+            // Multiply by 2 because the box is centered, so it expands equally on both sides
+            let newWidth = corner.includes('right')
+                ? prev.width + deltaX * 2
+                : prev.width - deltaX * 2;
+
+            let newHeight = corner.includes('bottom')
+                ? prev.height + deltaY * 2
+                : prev.height - deltaY * 2;
+
+            newWidth = Math.max(MIN_SIZE, Math.min(maxWidth, newWidth));
+            newHeight = Math.max(MIN_SIZE, Math.min(maxHeight, newHeight));
+
+            return { width: newWidth, height: newHeight };
+        });
+    };
+
     // When the mapView is ready, zoom to the initial extent and then set isReady to true to show the box and allow resizing
     useEffect(() => {
         // Convert dimensions to extent and call onExtentChange
@@ -337,34 +434,20 @@ export const WayportExtentEditor: FC<Props> = ({
                     }}
                 >
                     {/* Corner handles */}
-                    <button
-                        className={classNames(
-                            RESIZE_BUTTON_CLASSNAMES,
-                            '-top-2 -left-2 cursor-nw-resize'
-                        )}
-                        onMouseDown={(e) => handleMouseDown('top-left', e)}
-                    />
-                    <button
-                        className={classNames(
-                            RESIZE_BUTTON_CLASSNAMES,
-                            '-top-2 -right-2 cursor-ne-resize'
-                        )}
-                        onMouseDown={(e) => handleMouseDown('top-right', e)}
-                    />
-                    <button
-                        className={classNames(
-                            RESIZE_BUTTON_CLASSNAMES,
-                            '-bottom-2 -left-2 cursor-sw-resize'
-                        )}
-                        onMouseDown={(e) => handleMouseDown('bottom-left', e)}
-                    />
-                    <button
-                        className={classNames(
-                            RESIZE_BUTTON_CLASSNAMES,
-                            '-bottom-2 -right-2 cursor-se-resize'
-                        )}
-                        onMouseDown={(e) => handleMouseDown('bottom-right', e)}
-                    />
+                    {CORNERS.map(({ corner, className, labelKey }) => (
+                        <button
+                            key={corner}
+                            type="button"
+                            className={classNames(
+                                RESIZE_BUTTON_CLASSNAMES,
+                                className
+                            )}
+                            aria-label={t(labelKey)}
+                            title={t(labelKey)}
+                            onMouseDown={(e) => handleMouseDown(corner, e)}
+                            onKeyDown={(e) => handleKeyDown(corner, e)}
+                        />
+                    ))}
 
                     {showExtentSize && (
                         <>
