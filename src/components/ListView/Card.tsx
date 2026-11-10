@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import React, { FC, useContext } from 'react';
+import React, { FC, useContext, useId } from 'react';
 import classnames from 'classnames';
 
 import { IWaybackItem } from '@typings/index';
@@ -63,6 +63,11 @@ export const ListViewCard: FC<Props> = ({
     const { isMobile } = useContext(AppContext);
 
     const { t } = useTranslation();
+
+    /**
+     * id of the hidden element that explains why the export button is disabled
+     */
+    const exportDisabledReasonId = useId();
 
     const showControlButtons = isActive || isSelected;
 
@@ -166,7 +171,16 @@ export const ListViewCard: FC<Props> = ({
                                 'cursor-default opacity-50':
                                     shouldExportButtonBeDisabled,
                             })}
-                            disabled={shouldExportButtonBeDisabled}
+                            // use aria-disabled instead of the disabled attribute so the button stays in the
+                            // tab order, letting keyboard and screen reader users reach it and hear why it is disabled
+                            aria-disabled={
+                                shouldExportButtonBeDisabled || undefined
+                            }
+                            aria-describedby={
+                                shouldExportButtonBeDisabled
+                                    ? exportDisabledReasonId
+                                    : undefined
+                            }
                             onClick={() => {
                                 // if (shouldDownloadButtonBeDisabled) {
                                 //     return;
@@ -189,6 +203,13 @@ export const ListViewCard: FC<Props> = ({
                         >
                             <calcite-icon icon="export" scale="m" />
                         </button>
+
+                        {shouldExportButtonBeDisabled && (
+                            // hidden from view, but still read out through aria-describedby of the export button
+                            <span id={exportDisabledReasonId} hidden>
+                                {t('export_tile_package_disabled_tooltip')}
+                            </span>
+                        )}
 
                         <button
                             className={classnames(ButtonWrapperClassnames, {
