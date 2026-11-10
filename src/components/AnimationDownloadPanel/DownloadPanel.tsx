@@ -167,44 +167,37 @@ export const AnimationDownloadPanel: FC<Props> = ({
                 )}
 
                 {shouldShowDownloadPanel && downloadJobStatus === null && (
-                    <>
-                        <DownloadOptionsList
-                            onMouseEnter={(size) => {
-                                if (!size) {
-                                    return;
-                                }
+                    <DownloadOptionsList
+                        onMouseEnter={(size) => {
+                            if (!size) {
+                                return;
+                            }
 
-                                const [width, height] = size;
+                            const [width, height] = size;
 
-                                setPreviewWindowSize({
-                                    width,
-                                    height,
-                                });
-                                // console.log(size);
-                            }}
-                            onMouseLeave={setPreviewWindowSize.bind(null, null)}
-                            onClick={(size) => {
-                                if (!size) {
-                                    return;
-                                }
+                            setPreviewWindowSize({
+                                width,
+                                height,
+                            });
+                            // console.log(size);
+                        }}
+                        onMouseLeave={setPreviewWindowSize.bind(null, null)}
+                        onClick={(size) => {
+                            if (!size) {
+                                return;
+                            }
 
-                                const [width, height] = size;
+                            const [width, height] = size;
 
-                                downloadAnimation({
-                                    width,
-                                    height,
-                                });
-                            }}
-                        />
-
-                        <CloseButton
-                            onClick={() => {
-                                dispatch(
-                                    showDownloadAnimationPanelToggled(false)
-                                );
-                            }}
-                        />
-                    </>
+                            downloadAnimation({
+                                width,
+                                height,
+                            });
+                        }}
+                        closeButtonOnClick={() => {
+                            dispatch(showDownloadAnimationPanelToggled(false));
+                        }}
+                    />
                 )}
             </div>
 

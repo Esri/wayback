@@ -16,6 +16,7 @@
 import React, { FC, useMemo, useRef } from 'react';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
+import { CloseButton } from '@components/CloseButton';
 
 type DimensionInfoProps = {
     width: number;
@@ -96,12 +97,14 @@ type Props = {
      * @returns void
      */
     onClick: (sizes?: number[]) => void;
+    closeButtonOnClick: () => void;
 };
 
 export const DownloadOptionsList: FC<Props> = ({
     onMouseEnter,
     onMouseLeave,
     onClick,
+    closeButtonOnClick,
 }) => {
     const { t } = useTranslation();
 
@@ -137,6 +140,7 @@ export const DownloadOptionsList: FC<Props> = ({
                 'absolute top-0 right-0 w-48 pt-16 bg-custom-background text-custom-foreground'
             )}
         >
+            <CloseButton onClick={closeButtonOnClick} />
             <div className="relative w-full p-2">
                 {options.map((d) => {
                     const { title, dimensions } = d;
