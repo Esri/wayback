@@ -123,6 +123,8 @@
     "zoom_in_to_enable": "(zoom in to enable)",
     "selected_version": "Selected version",
     "click_map_for_imagery_details": "Click map for imagery details",
+    "map_view_aria_label": "World Imagery Wayback map",
+    "map_view_aria_description": "Interactive map. Use arrow keys to pan, plus and minus keys to zoom. Click the map for imagery details.",
     "fetching_metadata": "Fetching metadata...",
     "no_metadata_found": "No metadata found for this location.",
     "metadata_provider_source_with_acquisition_date": "{{provider}} ({{source}}) image captured on <b>{{formattedDate}}</b> as shown in the <b>{{releaseDate}}</b> version of the World Imagery map.",
