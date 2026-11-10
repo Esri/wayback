@@ -52,6 +52,9 @@ export const Gutter: FC<IProps> = ({
                         className="flex justify-center items-center"
                         title={t('about_this_app')}
                         aria-label={t('about_this_app')}
+                        // the wrapper's "disabled" class only blocks pointer events,
+                        // so also disable the button itself for keyboard users
+                        disabled={shouldDisableActionButton}
                         onClick={aboutButtonOnClick}
                     >
                         <calcite-icon icon="information" scale="l" />
