@@ -463,5 +463,8 @@
     "resize_export_area_top_left": "Resize export area from top-left corner. Use arrow keys to adjust, hold Shift for larger steps.",
     "resize_export_area_top_right": "Resize export area from top-right corner. Use arrow keys to adjust, hold Shift for larger steps.",
     "resize_export_area_bottom_left": "Resize export area from bottom-left corner. Use arrow keys to adjust, hold Shift for larger steps.",
-    "resize_export_area_bottom_right": "Resize export area from bottom-right corner. Use arrow keys to adjust, hold Shift for larger steps."
+    "resize_export_area_bottom_right": "Resize export area from bottom-right corner. Use arrow keys to adjust, hold Shift for larger steps.",
+    "remove_layer_from_webmap": "Remove {{releaseDate}} from the web map",
+    "clear_selected_region": "Clear selected region",
+    "show_animation_frame": "Show animation frame {{releaseDate}}"
 }

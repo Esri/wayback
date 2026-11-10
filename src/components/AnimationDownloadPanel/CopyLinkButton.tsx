@@ -16,9 +16,12 @@ import { copyAnimationLink } from '@store/AnimationMode/thunks';
 import classNames from 'classnames';
 import React from 'react';
 import { useAppDispatch } from '@store/configureStore';
+import { useTranslation } from 'react-i18next';
 
 export const CopyLinkButton = () => {
     const dispatch = useAppDispatch();
+
+    const { t } = useTranslation();
 
     return (
         <button
@@ -26,7 +29,7 @@ export const CopyLinkButton = () => {
             onClick={() => {
                 dispatch(copyAnimationLink());
             }}
-            aria-label="Copy link to clipboard"
+            aria-label={t('copyLinkToClipboard')}
         >
             {/* link icon: https://esri.github.io/calcite-ui-icons/#link */}
             <svg

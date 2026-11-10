@@ -17,9 +17,12 @@ import { showDownloadAnimationPanelToggled } from '@store/AnimationMode/reducer'
 import classNames from 'classnames';
 import React from 'react';
 import { useAppDispatch } from '@store/configureStore';
+import { useTranslation } from 'react-i18next';
 
 export const OpenDownloadPanelButton = () => {
     const dispatch = useAppDispatch();
+
+    const { t } = useTranslation();
 
     return (
         <button
@@ -27,7 +30,7 @@ export const OpenDownloadPanelButton = () => {
             onClick={() => {
                 dispatch(showDownloadAnimationPanelToggled(true));
             }}
-            aria-label="Open download animation panel"
+            aria-label={t('downloadAnimation')}
         >
             {/* download-to icon: https://esri.github.io/calcite-ui-icons/#download-to */}
             <svg

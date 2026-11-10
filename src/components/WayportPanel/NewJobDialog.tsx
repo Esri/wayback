@@ -214,6 +214,7 @@ export const NewJobDialog: FC<NewJobDialogProps> = ({
                                     appearance="transparent"
                                     scale="s"
                                     iconEnd="x"
+                                    label={t('remove_wayport_job')}
                                     onClick={onRemove.bind(null, job)}
                                 ></calcite-button>
                             </div>

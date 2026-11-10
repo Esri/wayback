@@ -74,6 +74,7 @@ export const WebmapInputForm: FC<Props> = ({
                 <h5>{t('webmap_title_label')}</h5>
                 <calcite-input-text
                     // type="text"
+                    label={t('webmap_title_label')}
                     placeholder={t('webmap_title_placeholder')}
                     spellCheck="false"
                     // className={classNames('w-full outline-none p-1', {
@@ -96,6 +97,7 @@ export const WebmapInputForm: FC<Props> = ({
             <div className="w-full mb-2">
                 <h5>{t('webmap_snippet_label')}</h5>
                 <calcite-input-text
+                    label={t('webmap_snippet_label')}
                     placeholder={t('webmap_snippet_placeholder')}
                     spellCheck="false"
                     // className={classNames('w-full outline-none p-1', {
@@ -119,6 +121,7 @@ export const WebmapInputForm: FC<Props> = ({
                 <h5>{t('webmap_tags_label')}</h5>
                 <calcite-input-text
                     // type="text"
+                    label={t('webmap_tags_label')}
                     className="w-full outline-none p-1"
                     spellCheck="false"
                     placeholder={t('webmap_tags_placeholder')}

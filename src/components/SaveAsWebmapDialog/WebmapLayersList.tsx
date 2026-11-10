@@ -96,6 +96,9 @@ export const WebmapLayersList: FC<Props> = ({
                             kind="neutral"
                             scale="s"
                             iconStart="x"
+                            label={t('remove_layer_from_webmap', {
+                                releaseDate: item.releaseDateLabel,
+                            })}
                             onClick={removeWaybackItemOnClick.bind(
                                 null,
                                 item.releaseNum

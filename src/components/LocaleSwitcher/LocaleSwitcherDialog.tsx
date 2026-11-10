@@ -81,7 +81,7 @@ export const LocaleSwitcherDialog: FC<Props> = ({
                 ></calcite-button>
             </div>
             <calcite-select
-                label={t('select_language')}
+                label={t('choose_language')}
                 oncalciteSelectChange={(event) => {
                     const selected = event.target.selectedOption;
                     setSelectedLocale(selected.value);

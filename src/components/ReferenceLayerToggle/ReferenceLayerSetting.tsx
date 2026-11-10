@@ -41,7 +41,7 @@ export const ReferenceLayerSetting: FC<ReferenceLayerSettingProps> = ({
         <div className="absolute w-full top-full p-2 text-sm bg-custom-background text-custom-foreground ">
             <calcite-radio-button-group
                 name="reference-layer-setting-group"
-                // label="Reference Layer Setting"
+                aria-label={t('reference_layer_settings')}
                 layout="vertical"
                 scale="s"
                 oncalciteRadioButtonGroupChange={(event) => {

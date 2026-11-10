@@ -15,12 +15,15 @@
 
 import './CloseButton.css';
 import React, { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
     onClick: () => void;
 };
 
 export const CloseButton: FC<Props> = ({ onClick }: Props) => {
+    const { t } = useTranslation();
+
     const buttonRef = React.useRef<HTMLButtonElement>(null);
 
     React.useEffect(() => {
@@ -34,7 +37,7 @@ export const CloseButton: FC<Props> = ({ onClick }: Props) => {
             <button
                 className="absolute top-1 right-1 cursor-pointer with-drop-shadow"
                 onClick={onClick}
-                aria-label="Close"
+                aria-label={t('close')}
                 ref={buttonRef}
             >
                 <svg

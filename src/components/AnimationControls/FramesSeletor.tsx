@@ -72,6 +72,9 @@ const FramesSeletor: React.FC<Props> = ({
                             releaseNum4ActiveFrame === releaseNum
                         }
                         disableCursorPointer={isButtonDisabled}
+                        label={t('show_animation_frame', {
+                            releaseDate: releaseDateLabel,
+                        })}
                     >
                         <div
                             style={{
