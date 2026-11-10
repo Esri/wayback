@@ -43,11 +43,19 @@ export const Modal: FC<Props> = ({
     );
 
     useEffect(() => {
-        if (isOpen && closeButtonRef.current) {
-            // add focus to the close button when the modal opens
-            // this is for accessibility so that keyboard users can easily close the modal
-            closeButtonRef.current.setFocus();
+        const closeButton = closeButtonRef.current;
+
+        if (!isOpen || !closeButton) {
+            return;
         }
+
+        // add focus to the close button when the modal opens
+        // this is for accessibility so that keyboard users can easily close the modal.
+        // The button is rendered at the same time the modal opens, so wait for the calcite
+        // component to be ready, otherwise `setFocus` runs before its inner button exists and does nothing
+        closeButton.componentOnReady().then(() => {
+            closeButton.setFocus();
+        });
     }, [isOpen]);
 
     if (!isOpen) {
