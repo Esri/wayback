@@ -72,6 +72,10 @@ export const ProfileCard: FC<Props> = ({
     return (
         <div
             ref={containerRef}
+            // non-modal dialog: it doesn't block the rest of the app, so no aria-modal.
+            // There is no visible heading to point to, so the name comes from aria-label
+            role="dialog"
+            aria-label={t('user_profile')}
             className="w-64 background-theme-blue-diagonal-pattern text-white shadow-lg rounded-md p-4"
             data-testid="user-profile-dialog"
         >

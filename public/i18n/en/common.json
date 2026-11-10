@@ -466,5 +466,6 @@
     "resize_export_area_bottom_right": "Resize export area from bottom-right corner. Use arrow keys to adjust, hold Shift for larger steps.",
     "remove_layer_from_webmap": "Remove {{releaseDate}} from the web map",
     "clear_selected_region": "Clear selected region",
-    "show_animation_frame": "Show animation frame {{releaseDate}}"
+    "show_animation_frame": "Show animation frame {{releaseDate}}",
+    "user_profile": "User profile"
 }
