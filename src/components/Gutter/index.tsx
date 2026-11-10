@@ -40,7 +40,10 @@ export const Gutter: FC<IProps> = ({
     const { t } = useTranslation();
 
     return (
-        <div className="gutter-container background-theme-blue-diagonal-pattern">
+        <nav
+            className="gutter-container background-theme-blue-diagonal-pattern"
+            aria-label={t('app_modes_navigation')}
+        >
             <div className="pt-1">
                 <div
                     className={classNames('gutter-nav-btn hover:text-white', {
@@ -108,6 +111,6 @@ export const Gutter: FC<IProps> = ({
             ></div>
 
             {children}
-        </div>
+        </nav>
     );
 };

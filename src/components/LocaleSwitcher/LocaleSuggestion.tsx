@@ -121,8 +121,12 @@ export const LocaleSuggestion: FC<LocaleSuggestionProps> = ({
         );
     }, [suggestedLocale]);
 
+    // a labelled <section> is exposed as a "region" landmark, so this floating prompt is contained by a landmark
     return (
-        <div className="bg-custom-background text-white rounded-md shadow-lg pointer-events-auto max-w-lg">
+        <section
+            className="bg-custom-background text-white rounded-md shadow-lg pointer-events-auto max-w-lg"
+            aria-label={strings.switch_language}
+        >
             <div className="py-4 px-6">
                 <div className="mb-2 flex items-center">
                     <p className="">
@@ -176,6 +180,6 @@ export const LocaleSuggestion: FC<LocaleSuggestionProps> = ({
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     );
 };

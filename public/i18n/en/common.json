@@ -469,5 +469,6 @@
     "remove_layer_from_webmap": "Remove {{releaseDate}} from the web map",
     "clear_selected_region": "Clear selected region",
     "show_animation_frame": "Show animation frame {{releaseDate}}",
-    "user_profile": "User profile"
+    "user_profile": "User profile",
+    "app_modes_navigation": "App modes"
 }
