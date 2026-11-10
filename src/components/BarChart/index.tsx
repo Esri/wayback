@@ -242,6 +242,9 @@ const BarChart: React.FC<IProps> = ({
             className={ContainerClassName}
             ref={containerRef}
             data-testid="releases-bar-chart"
+            // the chart is a mouse-only visual shortcut; the list view offers the same
+            // functionality in an accessible form, so hide the chart from screen readers
+            aria-hidden="true"
             style={{
                 width: '100%',
                 height: '55px',

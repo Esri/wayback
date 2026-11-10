@@ -15,6 +15,7 @@
 
 import './style.css';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { IWaybackItem } from '@typings/index';
 
@@ -51,6 +52,8 @@ const ListView: React.FC<IProps> = ({
     onMouseOut,
     downloadButtonOnClick,
 }) => {
+    const { t } = useTranslation();
+
     const cardData = React.useMemo(() => {
         if (!waybackItems || waybackItems.length === 0) {
             return [];
@@ -71,7 +74,12 @@ const ListView: React.FC<IProps> = ({
     ]);
 
     return (
-        <div className="list-view-container" data-testid="card-list">
+        // use a list so screen readers announce the number of releases and the position of each one
+        <ul
+            className="list-view-container list-none m-0"
+            data-testid="card-list"
+            aria-label={t('wayback_releases_list')}
+        >
             {cardData.map((d) => {
                 const isActive =
                     activeWaybackItem.releaseNum === d.releaseNum
@@ -104,7 +112,7 @@ const ListView: React.FC<IProps> = ({
                     />
                 );
             })}
-        </div>
+        </ul>
     );
 };
 

@@ -65,6 +65,7 @@
     "select_release_left_swipe": "Select Release {{releaseDate}} for left swipe layer",
     "select_release_right_swipe": "Select Release {{releaseDate}} for right swipe layer",
     "select_release_animation": "Toggle select release {{releaseDate}} for animation",
+    "wayback_releases_list": "Wayback imagery versions",
     "learn_more_about_release": "Learn more about this release",
     "remove_release_from_webmap": "Remove this release from your ArcGIS Online web map",
     "add_release_to_webmap": "Add this release to an ArcGIS Online web map",

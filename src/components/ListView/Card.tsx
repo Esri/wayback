@@ -81,7 +81,7 @@ export const ListViewCard: FC<Props> = ({
     };
 
     return (
-        <div
+        <li
             className="py-1"
             onMouseEnter={onMouseEnter.bind(this, data.releaseNum, false)}
             onMouseLeave={onMouseOut}
@@ -129,6 +129,9 @@ export const ListViewCard: FC<Props> = ({
                     aria-label={t(`select_release`, {
                         releaseDate: data.releaseDateLabel,
                     })}
+                    // the "is-active" style only shows visually which release is on the map,
+                    // so expose it to screen readers as the current item in the list
+                    aria-current={isActive ? 'true' : undefined}
                 >
                     <span className="list-card-date ml-2 text-gray-400 hover:text-gray-300 hover:underline cursor-pointer">
                         {data.releaseDateLabel}
@@ -210,6 +213,6 @@ export const ListViewCard: FC<Props> = ({
                     </>
                 )}
             </div>
-        </div>
+        </li>
     );
 };
