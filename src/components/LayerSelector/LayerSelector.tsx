@@ -13,10 +13,11 @@
  * limitations under the License.
  */
 
-import './LayerSelector.css';
 import React from 'react';
-
-import classnames from 'classnames';
+import {
+    getLayerSelectorContainerStyle,
+    LAYER_SELECTOR_BUTTON_CLASSNAME,
+} from './helpers';
 
 type Props = {
     isSelected?: boolean;
@@ -40,46 +41,27 @@ const LayerSelector: React.FC<Props> = ({
     children,
     onClick,
 }: Props) => {
-    const classNames = classnames('layer-selector', {
-        'is-selected': isSelected,
-        'is-arrow-on-left': showArrowOnLeft,
+    const { className, style } = getLayerSelectorContainerStyle({
+        isSelected,
+        showArrowOnLeft,
+        showBoarderOnLeft,
     });
 
     return (
-        <div
-            className={classNames}
-            style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                width: '100%',
-                height: '38px',
-                margin: '.5rem 0',
-                padding: '0 .5rem',
-                backgroundColor: isSelected ? '#2267AE' : '#1C1C1C',
-                color: isSelected ? '#fff' : 'unset',
-                borderLeft:
-                    (!showArrowOnLeft && isSelected) || showBoarderOnLeft
-                        ? ' 4px solid #fff'
-                        : '4px solid transparent',
-                borderRight:
-                    showArrowOnLeft && isSelected
-                        ? ' 4px solid #fff'
-                        : '4px solid transparent',
-                boxSizing: 'border-box',
-                cursor: disableCursorPointer ? 'unset' : 'pointer',
-            }}
-            aria-label={label}
-            onClick={onClick}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                    onClick();
-                }
-            }}
-            tabIndex={0}
-            role="button"
-        >
-            {children}
+        <div className={className} style={style}>
+            <button
+                type="button"
+                className={LAYER_SELECTOR_BUTTON_CLASSNAME}
+                style={{
+                    cursor: disableCursorPointer ? 'unset' : 'pointer',
+                }}
+                aria-label={label}
+                aria-current={isSelected || showBoarderOnLeft || undefined}
+                aria-disabled={disableCursorPointer || undefined}
+                onClick={onClick}
+            >
+                {children}
+            </button>
         </div>
     );
 };
