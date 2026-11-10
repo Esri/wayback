@@ -65,6 +65,7 @@ export const SaveAsWebmapBtn: React.FC<IProps> = ({
                     'relative flex mx-auto items-center justify-center'
                 )}
                 aria-label={tooltipContent}
+                aria-pressed={active}
                 onClick={onClick}
                 title={tooltipContent}
                 // disabled={disabled}

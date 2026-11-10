@@ -198,7 +198,10 @@ export const ListViewCard: FC<Props> = ({
                             })}
                             onClick={toggleSelect.bind(this, data.releaseNum)}
                             title={labelForToggleAddToWebmapBtn}
-                            aria-label={labelForToggleAddToWebmapBtn}
+                            // keep the label constant, aria-pressed already conveys whether
+                            // the release is added, so a changing label would announce the state twice
+                            aria-label={t('add_release_to_webmap')}
+                            aria-pressed={isSelected}
                             data-testid={`toggle-add-to-webmap-button-${data.releaseNum}`}
                             data-is-selected={isSelected}
                         >
