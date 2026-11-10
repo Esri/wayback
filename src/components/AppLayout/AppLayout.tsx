@@ -55,6 +55,7 @@ import { WayportExtentLayer } from '@components/WayportExtentLayer';
 import { useManageStatusOfWayportJobs } from '@hooks/useCheckStatusOfWayportJobs';
 import { useBeforeUnloadEvent } from '@hooks/useBeforeUnloadEvent';
 import { MapScaleIndicator } from '@components/MapScaleIndicator/MapScaleIndicator';
+import { MapActionButtonGroup } from '@components/MapView/MapActionButtonGroup';
 
 const AppLayout: React.FC = () => {
     useSaveAppState2URLHashParams();
@@ -93,11 +94,13 @@ const AppLayout: React.FC = () => {
 
                     {/* <AnimationPanel /> */}
 
-                    <ReferenceLayerToggle />
-
                     <SearchWidget />
 
                     <ZoomWidget />
+
+                    <MapActionButtonGroup />
+
+                    <ReferenceLayerToggle />
 
                     {/* <Notification /> */}
 
