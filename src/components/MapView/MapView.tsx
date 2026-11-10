@@ -116,13 +116,13 @@ const MapViewComponent: React.FC<Props> = ({
             return;
         }
 
-        view.popup.visibleElements = {
-            collapseButton: false,
-            actionBar: false,
-        };
-        view.popup.dockOptions = {
-            buttonEnabled: false,
-        };
+        // view.popup.visibleElements = {
+        //     collapseButton: false,
+        //     actionBar: false,
+        // };
+        // view.popup.dockOptions = {
+        //     buttonEnabled: false,
+        // };
 
         initEventHandlers(view);
 
