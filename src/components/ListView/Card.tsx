@@ -130,12 +130,9 @@ export const ListViewCard: FC<Props> = ({
                         releaseDate: data.releaseDateLabel,
                     })}
                 >
-                    <a
-                        className="ml-2 text-gray-400 hover:text-gray-300 cursor-pointer"
-                        // onClick={onClick.bind(this, data.releaseNum)}
-                    >
+                    <span className="list-card-date ml-2 text-gray-400 hover:text-gray-300 hover:underline cursor-pointer">
                         {data.releaseDateLabel}
-                    </a>
+                    </span>
                 </button>
 
                 <button
