@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2026-12-07
+
+### Changed
+- Improved accessibility across the app.
+- Updated `@esri/wayback-core` to version 2.0.0.
+- Improved webpack configuration with `SourceMapDevToolPlugin` and `splitChunks` optimization.
+
 ## 2026-11-04
 
 ### Changed
