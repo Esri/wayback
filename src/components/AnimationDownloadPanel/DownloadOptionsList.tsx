@@ -16,6 +16,7 @@
 import React, { FC, useMemo, useRef } from 'react';
 import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
+import { CloseButton } from '@components/CloseButton';
 
 type DimensionInfoProps = {
     width: number;
@@ -42,11 +43,13 @@ const DimensionInfo: FC<DimensionInfoProps> = ({
     onMouseEnter,
     onMouseLeave,
 }) => {
+    const { t } = useTranslation();
+
     const getDimensionIcon = () => {
         return (
             <div className="flex items-center justify-center w-[32px] h-[32px] mr-2">
                 <div
-                    className="bg-custom-light-blue-90"
+                    className="bg-custom-foreground"
                     style={{
                         width:
                             DIMENSION_ICON_SIZE *
@@ -61,17 +64,22 @@ const DimensionInfo: FC<DimensionInfoProps> = ({
     };
 
     return (
-        <div
-            className="flex items-center opacity-70 hover:opacity-100 cursor-pointer"
+        <button
+            type="button"
+            className="flex items-center opacity-70 hover:opacity-100 focus-visible:opacity-100 cursor-pointer w-full justify-center py-[2px]"
             onClick={onClick}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
+            // show the same preview for keyboard users when the option receives focus
+            onFocus={onMouseEnter}
+            onBlur={onMouseLeave}
+            aria-label={t('download_animation_with_size', { width, height })}
         >
             {getDimensionIcon()}
             <span className=" text-xs hover:underline">
                 {width} x {height}
             </span>
-        </div>
+        </button>
     );
 };
 
@@ -89,12 +97,14 @@ type Props = {
      * @returns void
      */
     onClick: (sizes?: number[]) => void;
+    closeButtonOnClick: () => void;
 };
 
 export const DownloadOptionsList: FC<Props> = ({
     onMouseEnter,
     onMouseLeave,
     onClick,
+    closeButtonOnClick,
 }) => {
     const { t } = useTranslation();
 
@@ -130,6 +140,7 @@ export const DownloadOptionsList: FC<Props> = ({
                 'absolute top-0 right-0 w-48 pt-16 bg-custom-background text-custom-foreground'
             )}
         >
+            <CloseButton onClick={closeButtonOnClick} />
             <div className="relative w-full p-2">
                 {options.map((d) => {
                     const { title, dimensions } = d;
@@ -139,7 +150,7 @@ export const DownloadOptionsList: FC<Props> = ({
                             <h4 className="uppercase text-sm text-custom-light-blue-50 pointer-events-none">
                                 {title}
                             </h4>
-                            <div className="pl-6">
+                            <div className="w-full">
                                 {dimensions.map((size) => {
                                     const [w, h] = size;
 

@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import React, { FC, useContext } from 'react';
+import React, { FC, useContext, useId } from 'react';
 import classnames from 'classnames';
 
 import { IWaybackItem } from '@typings/index';
@@ -64,6 +64,11 @@ export const ListViewCard: FC<Props> = ({
 
     const { t } = useTranslation();
 
+    /**
+     * id of the hidden element that explains why the export button is disabled
+     */
+    const exportDisabledReasonId = useId();
+
     const showControlButtons = isActive || isSelected;
 
     const labelForToggleAddToWebmapBtn = isSelected
@@ -81,10 +86,31 @@ export const ListViewCard: FC<Props> = ({
     };
 
     return (
-        <div
+        <li
             className="py-1"
             onMouseEnter={onMouseEnter.bind(this, data.releaseNum, false)}
             onMouseLeave={onMouseOut}
+            // give keyboard users the same preview behavior as hovering.
+            // focus/blur bubble from the buttons inside the card, so ignore focus moving
+            // between elements within the same card to avoid toggling the preview off and on
+            onFocus={(e) => {
+                if (e.currentTarget.contains(e.relatedTarget as Node)) {
+                    return;
+                }
+                onMouseEnter(data.releaseNum, false);
+            }}
+            onBlur={(e) => {
+                if (e.currentTarget.contains(e.relatedTarget as Node)) {
+                    return;
+                }
+                onMouseOut?.();
+            }}
+            onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                    // dismiss the preview but keep focus where it is (WCAG 1.4.13)
+                    onMouseOut?.();
+                }
+            }}
             // this "data-testid" and "data-release-num" attributes will be used by the script
             // that monitors the health of this app
             data-testid={`list-card-${data.releaseNum}`}
@@ -108,19 +134,22 @@ export const ListViewCard: FC<Props> = ({
                     aria-label={t(`select_release`, {
                         releaseDate: data.releaseDateLabel,
                     })}
+                    // the "is-active" style only shows visually which release is on the map,
+                    // so expose it to screen readers as the current item in the list
+                    aria-current={isActive ? 'true' : undefined}
                 >
-                    <a
-                        className="ml-2 text-gray-400 hover:text-gray-300 cursor-pointer"
-                        // onClick={onClick.bind(this, data.releaseNum)}
-                    >
+                    <span className="list-card-date ml-2 text-gray-400 hover:text-gray-300 hover:underline cursor-pointer">
                         {data.releaseDateLabel}
-                    </a>
+                    </span>
                 </button>
 
                 <button
                     className={classnames(ButtonWrapperClassnames, {
                         flex: showControlButtons,
-                        'hidden group-hover:flex': !showControlButtons,
+                        // also reveal the buttons when any element in the card has keyboard focus,
+                        // otherwise they stay display:none and can't be reached with Tab
+                        'hidden group-hover:flex group-focus-within:flex':
+                            !showControlButtons,
                     })}
                     onClick={openItem}
                     title={t('learn_more_about_release')}
@@ -135,11 +164,23 @@ export const ListViewCard: FC<Props> = ({
                         <button
                             className={classnames(ButtonWrapperClassnames, {
                                 flex: showControlButtons,
-                                'hidden group-hover:flex': !showControlButtons,
+                                // also reveal the buttons when any element in the card has keyboard focus,
+                                // otherwise they stay display:none and can't be reached with Tab
+                                'hidden group-hover:flex group-focus-within:flex':
+                                    !showControlButtons,
                                 'cursor-default opacity-50':
                                     shouldExportButtonBeDisabled,
                             })}
-                            disabled={shouldExportButtonBeDisabled}
+                            // use aria-disabled instead of the disabled attribute so the button stays in the
+                            // tab order, letting keyboard and screen reader users reach it and hear why it is disabled
+                            aria-disabled={
+                                shouldExportButtonBeDisabled || undefined
+                            }
+                            aria-describedby={
+                                shouldExportButtonBeDisabled
+                                    ? exportDisabledReasonId
+                                    : undefined
+                            }
                             onClick={() => {
                                 // if (shouldDownloadButtonBeDisabled) {
                                 //     return;
@@ -163,15 +204,28 @@ export const ListViewCard: FC<Props> = ({
                             <calcite-icon icon="export" scale="m" />
                         </button>
 
+                        {shouldExportButtonBeDisabled && (
+                            // hidden from view, but still read out through aria-describedby of the export button
+                            <span id={exportDisabledReasonId} hidden>
+                                {t('export_tile_package_disabled_tooltip')}
+                            </span>
+                        )}
+
                         <button
                             className={classnames(ButtonWrapperClassnames, {
                                 flex: showControlButtons,
-                                'hidden group-hover:flex': !showControlButtons,
+                                // also reveal the buttons when any element in the card has keyboard focus,
+                                // otherwise they stay display:none and can't be reached with Tab
+                                'hidden group-hover:flex group-focus-within:flex':
+                                    !showControlButtons,
                                 'bg-white bg-opacity-20': isSelected,
                             })}
                             onClick={toggleSelect.bind(this, data.releaseNum)}
                             title={labelForToggleAddToWebmapBtn}
-                            aria-label={labelForToggleAddToWebmapBtn}
+                            // keep the label constant, aria-pressed already conveys whether
+                            // the release is added, so a changing label would announce the state twice
+                            aria-label={t('add_release_to_webmap')}
+                            aria-pressed={isSelected}
                             data-testid={`toggle-add-to-webmap-button-${data.releaseNum}`}
                             data-is-selected={isSelected}
                         >
@@ -180,6 +234,6 @@ export const ListViewCard: FC<Props> = ({
                     </>
                 )}
             </div>
-        </div>
+        </li>
     );
 };

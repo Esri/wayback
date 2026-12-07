@@ -63,6 +63,8 @@ const SpeedSelector: React.FC<Props> = ({
             <div>
                 <calcite-slider
                     // ref={sliderRef}
+                    // accessible name of the handle
+                    minLabel={t('animation_speed')}
                     min={0}
                     max={ANIMATION_SPEED_OPTIONS_IN_MILLISECONDS.length - 1}
                     // snap

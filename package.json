@@ -98,11 +98,11 @@
         "webpack-dev-server": "^5.2.2"
     },
     "dependencies": {
-        "@arcgis/core": "^5.1.8",
-        "@arcgis/map-components": "^5.1.8",
+        "@arcgis/core": "^5.2.2",
+        "@arcgis/map-components": "^5.2.2",
         "@esri/arcgis-rest-portal": "^4.10.1",
-        "@esri/calcite-components": "^5.1.1",
-        "@esri/wayback-core": "^1.1.0",
+        "@esri/calcite-components": "^5.2.1",
+        "@esri/wayback-core": "^2.0.0",
         "@reduxjs/toolkit": "^2.6.1",
         "@vannizhang/images-to-video-converter-client": "^1.1.15",
         "axios": "^1.6.2",

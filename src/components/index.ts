@@ -38,6 +38,7 @@ export { default as Title4ActiveItem } from './Title4ActiveItem/Title4ActiveItem
 export { default as WaybackLayer } from './WaybackLayer/WaybackLayerContainer';
 export { default as AnimationControls } from './AnimationControls/AnimationControls';
 export { default as LayerSelector } from './LayerSelector/LayerSelector';
+export { AnimationFrameSelector } from './LayerSelector/AnimationFrameSelector';
 export { default as ZoomWidget } from './ZoomWidget/ZoomWidget';
 
 export { default as TilePreviewWindow } from './PreviewWindow/PreviewWindowContainer';

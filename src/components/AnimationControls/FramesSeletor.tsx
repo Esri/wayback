@@ -17,7 +17,7 @@ import React, { useCallback } from 'react';
 
 import { IWaybackItem } from '@typings/index';
 
-import { LayerSelector } from '../';
+import { AnimationFrameSelector } from '../';
 import { useTranslation } from 'react-i18next';
 
 type Props = {
@@ -60,46 +60,22 @@ const FramesSeletor: React.FC<Props> = ({
 
                 const isExcluded = rNum2Exclude.indexOf(releaseNum) > -1;
 
-                const label = t('select_release_animation', {
-                    releaseDate: releaseDateLabel,
-                });
-
                 return (
-                    <LayerSelector
+                    <AnimationFrameSelector
                         key={itemID}
+                        releaseDateLabel={releaseDateLabel}
+                        isActive={releaseNum4ActiveFrame === releaseNum}
+                        isExcluded={isExcluded}
+                        disabled={isButtonDisabled}
+                        label={t('show_animation_frame', {
+                            releaseDate: releaseDateLabel,
+                        })}
+                        checkboxLabel={t('select_release_animation', {
+                            releaseDate: releaseDateLabel,
+                        })}
                         onClick={setActiveFrame.bind(this, releaseNum)}
-                        showBoarderOnLeft={
-                            releaseNum4ActiveFrame === releaseNum
-                        }
-                        disableCursorPointer={isButtonDisabled}
-                    >
-                        <div
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                            }}
-                        >
-                            <button
-                                className="flex items-center mr-2 cursor-pointer text-white"
-                                onClick={(evt) => {
-                                    evt.stopPropagation();
-                                    toggleFrame(releaseNum);
-                                }}
-                                aria-label={label}
-                            >
-                                {isExcluded ? (
-                                    <calcite-icon icon="square" scale="s" />
-                                ) : (
-                                    <calcite-icon
-                                        icon="check-square"
-                                        scale="s"
-                                    />
-                                )}
-                            </button>
-
-                            <span>{releaseDateLabel}</span>
-                        </div>
-                    </LayerSelector>
+                        onToggle={toggleFrame.bind(this, releaseNum)}
+                    />
                 );
             });
 

@@ -188,6 +188,7 @@ export const DateFilter: FC<DateFilterProps> = ({ disabled }) => {
                 </div>
                 <RadioButtonGroup
                     name="date-filter"
+                    label={t('published')}
                     data={optionsForPublishedUpdates}
                     disabled={disabled || false}
                     onClick={(value: string) => {
@@ -214,6 +215,7 @@ export const DateFilter: FC<DateFilterProps> = ({ disabled }) => {
 
                 <RadioButtonGroup
                     name="date-filter-pending"
+                    label={t('pending')}
                     data={optionsForPendingUpdates}
                     disabled={disabled || false}
                     onClick={(value: string) => {

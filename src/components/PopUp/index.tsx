@@ -15,7 +15,7 @@
 
 // import { loadModules } from 'esri-loader';
 import './style.css';
-import React, { FC, useMemo } from 'react';
+import React, { FC, useEffect, useMemo, useRef } from 'react';
 import { dateFns } from 'helper-toolkit-ts';
 
 import {
@@ -46,6 +46,8 @@ const PopUp: FC<IProps> = ({
     onClose,
 }: IProps) => {
     const { t } = useTranslation();
+
+    const closeButtonRef = useRef<HTMLCalciteButtonElement>(null);
 
     const {
         provider,
@@ -102,6 +104,26 @@ const PopUp: FC<IProps> = ({
         } as React.CSSProperties;
     }, [metadataAnchorScreenPoint]);
 
+    useEffect(() => {
+        // the close button only exists once the metadata is loaded (not during the loading state),
+        // so move focus to it whenever the popup content is shown for a new location.
+        // This lets keyboard users dismiss the popup right away.
+        if (!metadataAnchorScreenPoint || !metadata || isQueryingMetadata) {
+            return;
+        }
+
+        const closeButton = closeButtonRef.current;
+
+        if (!closeButton) {
+            return;
+        }
+
+        // wait for the calcite component to be ready before setting focus
+        closeButton.componentOnReady().then(() => {
+            closeButton.setFocus();
+        });
+    }, [metadata, metadataAnchorScreenPoint, isQueryingMetadata]);
+
     const copyQueryLocation = () => {
         // const { queryLocation } = metadata;
 
@@ -146,6 +168,7 @@ const PopUp: FC<IProps> = ({
             >
                 <div className="close-btn text-white">
                     <calcite-button
+                        ref={closeButtonRef}
                         appearance="transparent"
                         kind="neutral"
                         scale="s"
@@ -192,13 +215,17 @@ const PopUp: FC<IProps> = ({
                         />
                     </p>
 
-                    <p
-                        className="cursor-pointer hover:underline"
-                        title={t('copy_coordinates')}
-                        onClick={copyQueryLocation}
-                    >
-                        x: {queryLocation.longitude.toFixed(4)}
-                        {'  '}y: {queryLocation.latitude.toFixed(4)}
+                    <p>
+                        <button
+                            type="button"
+                            className="cursor-pointer hover:underline text-left"
+                            title={t('copy_coordinates')}
+                            aria-label={`${t('copy_coordinates')}: x ${queryLocation.longitude.toFixed(4)}, y ${queryLocation.latitude.toFixed(4)}`}
+                            onClick={copyQueryLocation}
+                        >
+                            x: {queryLocation.longitude.toFixed(4)}
+                            {'  '}y: {queryLocation.latitude.toFixed(4)}
+                        </button>
                     </p>
                 </div>
             </div>

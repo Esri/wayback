@@ -14,6 +14,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import ArcGISMapView from '@arcgis/core/views/MapView';
 import { watch, when } from '@arcgis/core/core/reactiveUtils';
@@ -54,6 +55,8 @@ const MapViewComponent: React.FC<Props> = ({
     onUpdating,
     children,
 }: Props) => {
+    const { t } = useTranslation();
+
     const [mapView, setMapView] = useState<ArcGISMapView>(null);
 
     // Capture initial center/zoom once — never pass updated values to arcgis-map.
@@ -113,13 +116,13 @@ const MapViewComponent: React.FC<Props> = ({
             return;
         }
 
-        view.popup.visibleElements = {
-            collapseButton: false,
-            actionBar: false,
-        };
-        view.popup.dockOptions = {
-            buttonEnabled: false,
-        };
+        // view.popup.visibleElements = {
+        //     collapseButton: false,
+        //     actionBar: false,
+        // };
+        // view.popup.dockOptions = {
+        //     buttonEnabled: false,
+        // };
 
         initEventHandlers(view);
 
@@ -156,6 +159,11 @@ const MapViewComponent: React.FC<Props> = ({
                     center={initialCenterRef.current}
                     zoom={initialZoomRef.current}
                     // popupDisabled={true}
+                    // Gives the focusable map surface an accessible name
+                    aria={{
+                        label: t('map_view_aria_label'),
+                        description: t('map_view_aria_description'),
+                    }}
                     constraints={
                         new MapViewConstraints({
                             lods: TileInfo.create().lods,

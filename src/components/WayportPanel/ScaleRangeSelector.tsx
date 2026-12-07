@@ -17,6 +17,7 @@ import {
     DEFAULT_MIN_LEVEL_4_DOWNLOAD_JOB,
 } from '@store/WayportMode/thunks';
 import React, { useState, useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type ScaleRangeSelectorProps = {
     /**
@@ -35,6 +36,8 @@ export const ScaleRangeSelector: React.FC<ScaleRangeSelectorProps> = ({
     maxValue = DEFAULT_MAX_LEVEL_4_DOWNLOAD_JOB,
     onChange,
 }) => {
+    const { t } = useTranslation();
+
     const [value, setValue] = useState<[number, number]>([minValue, maxValue]);
 
     useEffect(() => {
@@ -50,6 +53,8 @@ export const ScaleRangeSelector: React.FC<ScaleRangeSelectorProps> = ({
             max={DEFAULT_MAX_LEVEL_4_DOWNLOAD_JOB}
             minValue={value[0]}
             maxValue={value[1]}
+            minLabel={t('min_zoom_level_slider')}
+            maxLabel={t('max_zoom_level_slider')}
             ticks={1}
             // labelTicks={true}
             labelHandles={true}

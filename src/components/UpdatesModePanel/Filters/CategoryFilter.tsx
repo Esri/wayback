@@ -81,6 +81,7 @@ export const CategoryFilter: FC<CategoryFilterProps> = ({ disabled }) => {
 
             <RadioButtonGroup
                 name="category-filter"
+                label={t('category')}
                 data={data}
                 disabled={disabled || false}
                 onClick={(value: string) => {

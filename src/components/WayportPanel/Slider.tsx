@@ -21,6 +21,7 @@ import React, {
     useMemo,
     useEffect,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 
 /**
  * type for the dragging state of the slider handles, can be 'min', 'max', or null when no handle is being dragged
@@ -45,6 +46,10 @@ type SliderProps = {
      */
     defaultEnd?: number;
     /**
+     * If true, the handles are removed from the tab order and ignore keyboard input
+     */
+    disabled?: boolean;
+    /**
      * emits the current start and end values when user finishes dragging either of the handles
      * @param start
      * @param end
@@ -63,8 +68,24 @@ type SliderProps = {
 interface HandleProps {
     position: number;
     value: number;
+    /**
+     * lowest value this handle can currently take
+     */
+    valueMin: number;
+    /**
+     * highest value this handle can currently take
+     */
+    valueMax: number;
+    /**
+     * accessible label of this handle
+     */
+    label: string;
+    disabled: boolean;
     isDragging: boolean;
     onMouseDown: (e: React.MouseEvent) => void;
+    onKeyDown: (e: React.KeyboardEvent) => void;
+    onFocus: () => void;
+    onBlur: () => void;
     type: 'min' | 'max';
     isAdjacent: boolean;
 }
@@ -72,8 +93,15 @@ interface HandleProps {
 const Handle: React.FC<HandleProps> = ({
     position,
     value,
+    valueMin,
+    valueMax,
+    label,
+    disabled,
     isDragging,
     onMouseDown,
+    onKeyDown,
+    onFocus,
+    onBlur,
     type,
     isAdjacent,
 }) => {
@@ -84,7 +112,18 @@ const Handle: React.FC<HandleProps> = ({
     return (
         <>
             <div
+                role="slider"
+                tabIndex={disabled ? -1 : 0}
+                aria-disabled={disabled || undefined}
+                aria-label={label}
+                aria-valuemin={valueMin}
+                aria-valuemax={valueMax}
+                aria-valuenow={value}
+                aria-orientation="horizontal"
                 onMouseDown={onMouseDown}
+                onKeyDown={onKeyDown}
+                onFocus={onFocus}
+                onBlur={onBlur}
                 style={{
                     position: 'absolute',
                     left: `${position}%`,
@@ -102,6 +141,8 @@ const Handle: React.FC<HandleProps> = ({
                 }}
             />
             <span
+                // value is already exposed through aria-valuenow of the handle
+                aria-hidden="true"
                 style={{
                     position: 'absolute',
                     left: `${position}%`,
@@ -123,12 +164,19 @@ export const Slider: React.FC<SliderProps> = ({
     max = 23,
     defaultStart = 1,
     defaultEnd = 23,
+    disabled = false,
     onChange,
     draggedHandleOnChange,
 }) => {
+    const { t } = useTranslation();
     const [startValue, setStartValue] = useState(defaultStart);
     const [endValue, setEndValue] = useState(defaultEnd);
     const [dragging, setDragging] = useState<SliderHandleType>(null);
+    /**
+     * the handle that currently has keyboard focus. Tracked separately from `dragging`
+     * so that focusing a handle shows the same helper UI without attaching mouse listeners.
+     */
+    const [focusedHandle, setFocusedHandle] = useState<SliderHandleType>(null);
     const trackRef = useRef<HTMLDivElement>(null);
 
     /**
@@ -215,6 +263,62 @@ export const Slider: React.FC<SliderProps> = ({
         [dragging, startValue, endValue]
     );
 
+    /**
+     * Handles keyboard interaction for a slider handle, following the WAI-ARIA slider pattern:
+     * Arrow keys move by 1, Page Up/Down by 5, Home/End jump to the lowest/highest allowed value.
+     */
+    const handleKeyDown =
+        (handle: 'min' | 'max') => (e: React.KeyboardEvent) => {
+            if (disabled) return;
+
+            const current = handle === 'min' ? startValue : endValue;
+
+            // the range each handle can move within, preventing overlap between handles
+            const lowest = handle === 'min' ? min : startValue + 1;
+            const highest = handle === 'min' ? endValue - 1 : max;
+
+            let next: number;
+
+            switch (e.key) {
+                case 'ArrowRight':
+                case 'ArrowUp':
+                    next = current + 1;
+                    break;
+                case 'ArrowLeft':
+                case 'ArrowDown':
+                    next = current - 1;
+                    break;
+                case 'PageUp':
+                    next = current + 5;
+                    break;
+                case 'PageDown':
+                    next = current - 5;
+                    break;
+                case 'Home':
+                    next = lowest;
+                    break;
+                case 'End':
+                    next = highest;
+                    break;
+                default:
+                    return;
+            }
+
+            e.preventDefault();
+
+            next = Math.max(lowest, Math.min(highest, next));
+
+            if (next === current) return;
+
+            if (handle === 'min') {
+                setStartValue(next);
+                onChange?.(next, endValue);
+            } else {
+                setEndValue(next);
+                onChange?.(startValue, next);
+            }
+        };
+
     // Generate tick marks
     const ticks = useMemo(() => {
         const tickArray = [];
@@ -241,8 +345,9 @@ export const Slider: React.FC<SliderProps> = ({
     }, [dragging, handleMouseMove, handleMouseUp]);
 
     useEffect(() => {
-        draggedHandleOnChange(dragging);
-    }, [dragging]);
+        // treat a keyboard-focused handle the same as a dragged one so the helper UI is shown for keyboard users too
+        draggedHandleOnChange(dragging || focusedHandle);
+    }, [dragging, focusedHandle]);
 
     return (
         <div className="w-full px-2">
@@ -266,8 +371,15 @@ export const Slider: React.FC<SliderProps> = ({
                 <Handle
                     position={startPosition}
                     value={startValue}
+                    valueMin={min}
+                    valueMax={endValue - 1}
+                    label={t('min_zoom_level_slider')}
+                    disabled={disabled}
                     isDragging={dragging === 'min'}
                     onMouseDown={handleMouseDown('min')}
+                    onKeyDown={handleKeyDown('min')}
+                    onFocus={() => setFocusedHandle('min')}
+                    onBlur={() => setFocusedHandle(null)}
                     type="min"
                     isAdjacent={isAdjacent}
                 />
@@ -276,8 +388,15 @@ export const Slider: React.FC<SliderProps> = ({
                 <Handle
                     position={endPosition}
                     value={endValue}
+                    valueMin={startValue + 1}
+                    valueMax={max}
+                    label={t('max_zoom_level_slider')}
+                    disabled={disabled}
                     isDragging={dragging === 'max'}
                     onMouseDown={handleMouseDown('max')}
+                    onKeyDown={handleKeyDown('max')}
+                    onFocus={() => setFocusedHandle('max')}
+                    onBlur={() => setFocusedHandle(null)}
                     type="max"
                     isAdjacent={isAdjacent}
                 />

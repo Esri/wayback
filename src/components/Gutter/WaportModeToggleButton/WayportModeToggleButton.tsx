@@ -129,6 +129,7 @@ export const WaportModeToggleButton = () => {
                     t('open_download_panel_button_tooltip')
                 }
                 aria-label={t('open_download_panel_button_tooltip')}
+                aria-pressed={shouldHighlightButton}
                 onClick={() => {
                     // if (shouldDisableActionButton) {
                     //     return;

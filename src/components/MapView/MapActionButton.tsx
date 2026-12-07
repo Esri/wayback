@@ -66,16 +66,23 @@ export const MapActionButton: FC<Props> = ({
         <button
             className={classNames('relative block z-10', {
                 hidden: isAnimationPlaying,
-                'is-disabled': disabled,
             })}
             style={{
                 marginTop: topMarging || 1,
             }}
             title={tooltip}
-            onClick={onClickHandler}
+            onClick={disabled ? undefined : onClickHandler}
             aria-label={tooltip}
+            // use aria-disabled instead of the disabled attribute so the button keeps
+            // keyboard focus while it is temporarily disabled (e.g. capturing a screenshot)
+            aria-disabled={disabled || undefined}
         >
-            <div className="w-map-action-button-size h-map-action-button-size flex items-center justify-center bg-custom-background cursor-pointer">
+            <div
+                className={classNames(
+                    'w-map-action-button-size h-map-action-button-size flex items-center justify-center bg-custom-background',
+                    disabled ? 'cursor-default' : 'cursor-pointer'
+                )}
+            >
                 {showLoadingIndicator ? (
                     <div className="w-full h-full flex items-center justify-center text-center">
                         <calcite-loader

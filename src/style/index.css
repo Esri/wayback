@@ -82,7 +82,8 @@ svg.with-drop-shadow {
 }
 
 button:focus-visible,
-div[role='button']:focus-visible {
+div[role='button']:focus-visible,
+div[role='slider']:focus-visible {
     outline: 2px solid #0079c1;
     outline-offset: 2px;
 }

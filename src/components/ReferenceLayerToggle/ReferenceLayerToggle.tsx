@@ -62,7 +62,9 @@ const ReferenceLayerToggle: React.FC<IProps> = ({
                 <button
                     className="mx-2 cursor-pointer"
                     onClick={onClick}
-                    aria-label={t('toggle_reference_layer')}
+                    role="switch"
+                    aria-checked={isActive}
+                    aria-label={t('reference_label_overlay')}
                 >
                     {icon}
                 </button>

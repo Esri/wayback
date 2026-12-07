@@ -14,6 +14,7 @@
  */
 
 import React, { FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import './style.css';
 import { IS_MOBILE } from '@constants/UI';
 
@@ -25,6 +26,8 @@ interface IProps {
 // interface IState {}
 
 export const SidebarToggleBtn: FC<IProps> = ({ isSideBarHide, onClick }) => {
+    const { t } = useTranslation();
+
     if (IS_MOBILE === false) {
         return null;
     }
@@ -36,6 +39,7 @@ export const SidebarToggleBtn: FC<IProps> = ({ isSideBarHide, onClick }) => {
             height="24"
             width="24"
             viewBox="0 0 24 24"
+            aria-hidden="true"
         >
             <path d="M22 13h-9v9h-1v-9H3v-1h9V3h1v9h9z" />
         </svg>
@@ -46,15 +50,24 @@ export const SidebarToggleBtn: FC<IProps> = ({ isSideBarHide, onClick }) => {
             height="24"
             width="24"
             viewBox="0 0 24 24"
+            aria-hidden="true"
         >
             <path d="M13.207 12.5l7.778 7.778-.707.707-7.778-7.778-7.778 7.778-.707-.707 7.778-7.778-7.778-7.778.707-.707 7.778 7.778 7.778-7.778.707.707z" />
         </svg>
     );
 
+    const label = isSideBarHide
+        ? t('show_release_list')
+        : t('hide_release_list');
+
     return (
-        <div
+        <button
+            type="button"
             className="sidebar-toggle-btn block md:hidden"
             onClick={onClick}
+            aria-label={label}
+            aria-expanded={!isSideBarHide}
+            title={label}
             style={{
                 position: 'absolute',
                 top: '.75rem',
@@ -62,6 +75,6 @@ export const SidebarToggleBtn: FC<IProps> = ({ isSideBarHide, onClick }) => {
             }}
         >
             {icon}
-        </div>
+        </button>
     );
 };

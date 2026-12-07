@@ -55,12 +55,13 @@ export const DownloadJobStatusInfo: FC<Props> = ({
                 <div className="flex items-center">
                     <calcite-loader label="loading" inline />
                     <span className="mx-1">{t('creating_mp4')}</span>
-                    <span
-                        className="underline cursor-pointer opacity-70 hover:opacity-100"
+                    <button
+                        type="button"
+                        className="underline cursor-pointer opacity-70 hover:opacity-100 focus-visible:opacity-100"
                         onClick={cancelButtonOnClick}
                     >
                         {t('cancel')}
-                    </span>
+                    </button>
                 </div>
             )}
 
@@ -72,15 +73,15 @@ export const DownloadJobStatusInfo: FC<Props> = ({
                             : t('failed_to_create_mp4')}
                     </p>
 
-                    <calcite-icon
-                        icon="x"
-                        style={
-                            {
-                                cursor: 'pointer',
-                            } as React.CSSProperties
-                        }
+                    <button
+                        type="button"
+                        className="flex items-center cursor-pointer"
                         onClick={closeButtonOnClick}
-                    />
+                        aria-label={t('close')}
+                        title={t('close')}
+                    >
+                        <calcite-icon icon="x" />
+                    </button>
                 </div>
             )}
         </div>

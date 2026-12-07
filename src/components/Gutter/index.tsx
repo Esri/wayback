@@ -17,6 +17,7 @@ import './style.css';
 import React, { FC, useState } from 'react';
 import { AppDialogName } from '@store/UI/reducer';
 import classNames from 'classnames';
+import { useTranslation } from 'react-i18next';
 
 interface IProps {
     activeDialog: AppDialogName;
@@ -36,8 +37,13 @@ export const Gutter: FC<IProps> = ({
     // settingButtonOnClick,
     children,
 }) => {
+    const { t } = useTranslation();
+
     return (
-        <div className="gutter-container background-theme-blue-diagonal-pattern">
+        <nav
+            className="gutter-container background-theme-blue-diagonal-pattern"
+            aria-label={t('app_modes_navigation')}
+        >
             <div className="pt-1">
                 <div
                     className={classNames('gutter-nav-btn hover:text-white', {
@@ -47,8 +53,11 @@ export const Gutter: FC<IProps> = ({
                 >
                     <button
                         className="flex justify-center items-center"
-                        title="About this app"
-                        aria-label="About this app"
+                        title={t('about_this_app')}
+                        aria-label={t('about_this_app')}
+                        // the wrapper's "disabled" class only blocks pointer events,
+                        // so also disable the button itself for keyboard users
+                        disabled={shouldDisableActionButton}
                         onClick={aboutButtonOnClick}
                     >
                         <calcite-icon icon="information" scale="l" />
@@ -102,6 +111,6 @@ export const Gutter: FC<IProps> = ({
             ></div>
 
             {children}
-        </div>
+        </nav>
     );
 };

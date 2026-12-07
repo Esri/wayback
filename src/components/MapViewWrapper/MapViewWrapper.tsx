@@ -46,7 +46,7 @@ const MapViewWrapper: React.FC<Props> = ({ children }) => {
     };
 
     return (
-        <div
+        <main
             style={{
                 position: 'absolute',
                 top: isMobile ? 45 : 0,
@@ -57,7 +57,7 @@ const MapViewWrapper: React.FC<Props> = ({ children }) => {
             }}
         >
             {children}
-        </div>
+        </main>
     );
 };
 

@@ -46,8 +46,8 @@ export const AppHeaderContainer = () => {
     }
 
     return (
-        <div className="absolute top-0 left-gutter-width h-header-height w-sidebar-width flex items-center justify-center background-theme-blue-diagonal-pattern z-10">
+        <header className="absolute top-0 left-gutter-width h-header-height w-sidebar-width flex items-center justify-center background-theme-blue-diagonal-pattern z-10">
             <AppHeaderText />
-        </div>
+        </header>
     );
 };

@@ -36,6 +36,10 @@ type Props = {
      * Must be unique within the form.
      */
     name: string;
+    /**
+     * The accessible name of the radio button group.
+     */
+    label: string;
     data: RadioButtonData[];
     disabled: boolean;
     onClick?: (value: string) => void;
@@ -43,6 +47,7 @@ type Props = {
 
 export const RadioButtonGroup: FC<Props> = ({
     name,
+    label,
     data,
     disabled,
     onClick,
@@ -50,6 +55,7 @@ export const RadioButtonGroup: FC<Props> = ({
     return (
         <calcite-radio-button-group
             name={name}
+            aria-label={label}
             layout="vertical"
             oncalciteRadioButtonGroupChange={(event: any) => {
                 // if (onClick) {

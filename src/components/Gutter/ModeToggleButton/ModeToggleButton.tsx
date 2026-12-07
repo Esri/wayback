@@ -84,6 +84,7 @@ export const ModeToggleButton: FC<Props> = ({
                 data-active={isActive}
                 onClick={onClick}
                 aria-label={label}
+                aria-pressed={isActive}
                 title={tooltip}
             >
                 <calcite-icon icon={icon as any} scale="l" />

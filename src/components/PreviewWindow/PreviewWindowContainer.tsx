@@ -20,7 +20,9 @@ import { useAppDispatch, useAppSelector } from '@store/configureStore';
 import {
     previewWaybackItemSelector,
     releaseNum4AlternativePreviewWaybackItemSelector,
+    setPreviewWaybackItem,
 } from '@store/Wayback/reducer';
+import { selectMapCenter, selectMapZoomLevel } from '@store/Map/reducer';
 
 // import TilePreviewWindow from './index';
 import PreviewWindow from './PreviewWindow';
@@ -40,6 +42,18 @@ const PreviewWindowContainer: React.FC<Props> = ({ mapView }: Props) => {
     const releaseNum4AlternativePreviewWaybackItem = useAppSelector(
         releaseNum4AlternativePreviewWaybackItemSelector
     );
+
+    const dispatch = useAppDispatch();
+
+    const mapCenter = useAppSelector(selectMapCenter);
+
+    const zoom = useAppSelector(selectMapZoomLevel);
+
+    useEffect(() => {
+        // reset the preview wayback item whenever the map center or zoom changes,
+        // as the preview tile no longer matches the current map view
+        dispatch(setPreviewWaybackItem(null));
+    }, [mapCenter?.lat, mapCenter?.lon, zoom]);
 
     if (isMobile) {
         return null;

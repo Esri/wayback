@@ -39,8 +39,6 @@ import {
     // selectAnimationStatus,
 } from '@store/AnimationMode/reducer';
 import { queryLocalChanges } from '@store/Wayback/thunks';
-// import { Point } from '@arcgis/core/geometry';
-import { MapActionButtonGroup } from './MapActionButtonGroup';
 import classNames from 'classnames';
 
 type Props = {
@@ -150,8 +148,6 @@ const MapViewConatiner: React.FC<Props> = ({ children }) => {
                 }}
             >
                 {children}
-
-                <MapActionButtonGroup />
             </MapView>
         </div>
     );

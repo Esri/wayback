@@ -140,6 +140,7 @@ export const RegionFilter: FC<RegionFilterProps> = ({ disabled }) => {
             <>
                 <div className="w-full mb-2">
                     <calcite-input-text
+                        label={t('search_region')}
                         placeholder={t('search_region')}
                         value={searchTerm}
                         clearable
@@ -158,6 +159,7 @@ export const RegionFilter: FC<RegionFilterProps> = ({ disabled }) => {
                 >
                     <RadioButtonGroup
                         name="region-filter"
+                        label={t('region')}
                         data={filteredData}
                         disabled={disabled || false}
                         onClick={(value: string) => {
@@ -204,6 +206,7 @@ export const RegionFilter: FC<RegionFilterProps> = ({ disabled }) => {
                             kind="neutral"
                             icon-start="x"
                             scale="s"
+                            label={t('clear_selected_region')}
                             data-testid="clear-selected-region-button"
                             onClick={() => {
                                 dispatch(

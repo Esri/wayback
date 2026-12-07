@@ -14,7 +14,7 @@
  */
 
 import useOnClickOutside from '@hooks/useOnClickOutside';
-import React, { FC, useEffect } from 'react';
+import React, { FC, useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type Props = {
@@ -46,7 +46,27 @@ export const LocaleSwitcherDialog: FC<Props> = ({
 }) => {
     const ref = React.useRef<HTMLDivElement>(null);
 
+    const closeButtonRef = React.useRef<HTMLCalciteButtonElement>(null);
+
+    // id of the heading, used as the accessible name of the dialog
+    const titleId = useId();
+
     const { t } = useTranslation();
+
+    useEffect(() => {
+        // move focus into the dialog when it opens, so keyboard users don't have to
+        // tab through the rest of the app to reach it
+        const closeButton = closeButtonRef.current;
+
+        if (!closeButton) {
+            return;
+        }
+
+        // wait for the calcite component to be ready before setting focus
+        closeButton.componentOnReady().then(() => {
+            closeButton.setFocus();
+        });
+    }, []);
 
     const [selectedLocale, setSelectedLocale] =
         React.useState<string>(appLanguage);
@@ -59,6 +79,9 @@ export const LocaleSwitcherDialog: FC<Props> = ({
     return (
         <div
             ref={ref}
+            // non-modal dialog: it doesn't block the rest of the app, so no aria-modal
+            role="dialog"
+            aria-labelledby={titleId}
             className="w-72 background-theme-blue-diagonal-pattern text-white shadow-lg rounded-md py-2 px-3"
             data-testid="locale-switcher-dialog"
             style={{
@@ -66,9 +89,12 @@ export const LocaleSwitcherDialog: FC<Props> = ({
             }}
         >
             <div className="w-full p-1 flex items-center justify-between">
-                <h4 className="text-sm">{t('choose_language')}</h4>
+                <h4 id={titleId} className="text-sm">
+                    {t('choose_language')}
+                </h4>
 
                 <calcite-button
+                    ref={closeButtonRef}
                     data-testid="close-locale-switcher-dialog-button"
                     appearance="transparent"
                     kind="inverse"
@@ -81,7 +107,7 @@ export const LocaleSwitcherDialog: FC<Props> = ({
                 ></calcite-button>
             </div>
             <calcite-select
-                label={t('select_language')}
+                label={t('choose_language')}
                 oncalciteSelectChange={(event) => {
                     const selected = event.target.selectedOption;
                     setSelectedLocale(selected.value);
